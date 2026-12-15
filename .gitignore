@@ -1,0 +1,24 @@
+# بيئات بايثون
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# بيانات خام كبيرة (لو موجودة، مش لازم تترفع على GitHub)
+data/raw/
+data/images_raw/
+
+# صور فاشلة (تشخيصية بس، مش جزء من الكود)
+failed_cases/images/
+
+# إعدادات محلية
+.vscode/
+.env
+
+# ملفات نظام التشغيل
+.DS_Store
+Thumbs.db
+
+# لوجات
+logs/*.log
+logs/*.jsonl

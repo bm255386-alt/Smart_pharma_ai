@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Pharma AI - واثق</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Aref+Ruqaa:wght@700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+    <header class="app-header">
+        <h1>واثق - Smart Pharma AI</h1>
+        <p class="subtitle">اعرف دوائك... بأمان</p>
+        <div class="header-actions">
+            <button type="button" id="menuToggleBtn" class="header-btn">☰ القائمة</button>
+        </div>
+        <div id="navMenuOverlay" class="nav-menu-overlay hidden"></div>
+        <div id="navMenu" class="nav-menu hidden">
+            <button type="button" id="healthProfileBtn" class="nav-menu-item"> ملفي الصحي</button>
+            <button type="button" id="myMedsBtn" class="nav-menu-item"> أدويتي</button>
+            <button type="button" id="articlesBtn" class="nav-menu-item"> مقالات تهمك</button>
+            <button type="button" id="pharmacyMenuBtn" class="nav-menu-item"> صيدليات التوصيل</button>
+            <button type="button" id="aboutBtn" class="nav-menu-item">ℹ عن واثق</button>
+        </div>
+    </header>
+
+    <div id="todayReminderBanner" class="hidden"></div>
+
+    <main class="container">
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tabPhotoBtn"> الصورة</button>
+            <button class="tab-btn" id="tabSearchBtn"> الاسم</button>
+            <button class="tab-btn" id="tabChatBtn"> الشات الطبي</button>
+        </div>
+
+        <section id="photoSection" class="tab-content active">
+            <div class="upload-box" id="uploadBox">
+                <input type="file" id="imageInput" accept="image/png, image/jpeg, image/jpg" multiple hidden>
+                <div id="uploadPlaceholder">
+                    <span class="upload-icon">📷</span>
+                    <p>اضغط هنا عشان تصوّر أو ترفع صورة علبة الدواء</p>
+                    <p class="upload-hint"></p>
+                </div>
+                <div id="imagePreviewGrid" class="preview-grid hidden"></div>
+            </div>
+            <button id="scanBtn" class="primary-btn" disabled>افحص الدواء</button>
+        </section>
+
+        <section id="searchSection" class="tab-content">
+            <input type="text" id="searchInput" class="search-input" placeholder="اكتب اسم الدواء... (عربي أو إنجليزي)">
+            <button id="searchBtn" class="primary-btn">دوّر</button>
+        </section>
+
+        <section id="chatSection" class="tab-content">
+            <div id="chatHistoryArea" class="chat-history"></div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" class="search-input" placeholder="اسأل عن أي عرض أو دواء... مثلاً: عندي صداع وسخونية">
+                <button id="chatSendBtn" class="primary-btn">ابعت</button>
+            </div>
+            <p class="disclaimer-text" style="margin-top:8px;">الشات ده للمعلومات العامة فقط، ومش بديل عن استشارة طبيب.</p>
+        </section>
+
+        <div id="loadingIndicator" class="hidden">
+            <div class="spinner"></div>
+            <p id="loadingText"></p>
+            <span id="loadingTimer" class="loading-timer"></span>
+        </div>
+
+        <div id="resultArea" class="hidden"></div>
+
+    </main>
+
+    <div id="healthProfileModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button type="button" class="modal-x-close" data-modal="healthProfileModal" title="قفل">✕</button>
+            <h3>ملفك الصحي</h3>
+            <p class="modal-sub">هنستخدمها بس عشان ننبهك لو في دواء متعارض مع حالتك.</p>
+
+            <h4>بيانات أساسية</h4>
+            <div class="profile-row">
+                <label class="profile-field">السن (بالسنين)
+                    <input type="number" id="profileAge" min="0" max="120" placeholder="مثلاً: 25">
+                </label>
+                <label class="profile-field">الوزن (كجم)
+                    <input type="number" id="profileWeight" min="0" max="300" placeholder="مثلاً: 70">
+                </label>
+            </div>
+            <div class="profile-row">
+                <label><input type="radio" name="profileGender" id="profileGenderMale" value="male"> ذكر</label>
+                <label><input type="radio" name="profileGender" id="profileGenderFemale" value="female"> أنثى</label>
+            </div>
+
+            <div id="profileReproductiveSection" class="hidden">
+                <h4>الحالة الإنجابية</h4>
+                <div class="profile-grid">
+                    <label><input type="checkbox" id="profPossiblePregnancy"> فيه إمكانية حمل حاليًا</label>
+                    <label><input type="checkbox" id="profPregnantNow"> حامل حاليًا</label>
+                    <label><input type="checkbox" id="profBreastfeeding"> بترضعي رضاعة طبيعية</label>
+                </div>
+            </div>
+
+            <h4>الأمراض المزمنة أو السابقة</h4>
+            <div class="profile-grid">
+                <label><input type="checkbox" class="profile-cb" value="diabetes"> سكر</label>
+                <label><input type="checkbox" class="profile-cb" value="hypertension"> ضغط مرتفع</label>
+                <label><input type="checkbox" class="profile-cb" value="heart"> مرض قلب أو شرايين</label>
+                <label><input type="checkbox" class="profile-cb" value="asthma"> ربو / حساسية صدرية</label>
+                <label><input type="checkbox" class="profile-cb" value="epilepsy"> صرع</label>
+                <label><input type="checkbox" class="profile-cb" value="peptic_ulcer"> قرحة / مشاكل جهاز هضمي</label>
+                <label><input type="checkbox" class="profile-cb" value="thyroid"> مشاكل الغدة الدرقية</label>
+                <label><input type="checkbox" class="profile-cb" value="kidney"> قصور أو مشاكل في الكلى</label>
+                <label><input type="checkbox" class="profile-cb" value="liver"> قصور أو مشاكل في الكبد</label>
+            </div>
+
+            <h4>عمليات جراحية أو دخول مستشفى سابقًا (اختياري)</h4>
+            <textarea id="profileSurgeriesText" placeholder="اكتب أي عمليات أو حالات دخول مستشفى سابقة، للسجل فقط..."></textarea>
+
+            <h4>حساسية من مجموعات أدوية معروفة</h4>
+            <div class="profile-grid">
+                <label><input type="checkbox" class="profile-cb" value="penicillin"> البنسلين</label>
+                <label><input type="checkbox" class="profile-cb" value="aspirin_nsaid"> الأسبرين / مضادات الالتهاب</label>
+                <label><input type="checkbox" class="profile-cb" value="sulfa"> أدوية السلفا</label>
+            </div>
+
+            <h4>حساسية من دواء معين بالاسم (اختياري)</h4>
+            <p class="modal-sub">اكتب اسم الدواء ونوع رد الفعل (طفح جلدي، حكة، تورم، صعوبة تنفس، هبوط...)</p>
+            <div id="allergyDrugsList" class="dynamic-list"></div>
+            <button type="button" id="addAllergyDrugBtn" class="add-row-btn">+ ضيف دواء</button>
+
+            <h4>حساسيات أخرى (اختياري)</h4>
+            <textarea id="profileOtherAllergiesText" placeholder="حساسية طعام أو مواد حافظة أو صبغات، افصل بينها بفاصلة..."></textarea>
+
+            <h4>أعراض جانبية مزعجة حدثت قبل كده مع دواء معين (اختياري)</h4>
+            <p class="modal-sub">حتى لو مش حساسية مناعية — زي اضطراب معدة شديد أو نعاس مفرط أو هبوط ضغط</p>
+            <div id="pastReactionsList" class="dynamic-list"></div>
+            <button type="button" id="addPastReactionBtn" class="add-row-btn">+ ضيف دواء</button>
+
+            <h4>الأدوية الحالية المنتظمة (اختياري)</h4>
+            <textarea id="profileCurrentMedsText" placeholder="اكتب أسماء الأدوية، كل دواء في سطر أو مفصول بفاصلة..."></textarea>
+
+            <h4>فيتامينات / مكملات غذائية / أعشاب (اختياري)</h4>
+            <textarea id="profileSupplementsText" placeholder="مثلاً: فيتامين د، أوميجا 3، زنجبيل..."></textarea>
+
+            <h4>تدخين / كحول</h4>
+            <div class="profile-grid">
+                <label><input type="checkbox" id="profileSmoking"> مدخّن</label>
+                <label><input type="checkbox" id="profileAlcohol"> بتشرب كحول</label>
+            </div>
+
+            <h4>حاجة تانية؟ (اختياري)</h4>
+            <textarea id="profileOtherText" placeholder="أي أمراض أو حساسيات تانية، افصل بينها بفاصلة..."></textarea>
+
+            <div class="modal-actions">
+                <button type="button" id="profileSaveBtn" class="primary-btn">حفظ</button>
+                <button type="button" id="profileCancelBtn" class="secondary-btn">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="myMedsModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button type="button" class="modal-x-close" data-modal="myMedsModal" title="قفل">✕</button>
+            <h3>أدويتي</h3>
+            <p class="modal-sub">الأدوية اللي ضفتها من كارت الدواء، مع مواعيد جرعتها.</p>
+            <div id="myMedsList"></div>
+            <div class="modal-actions">
+                <button type="button" id="myMedsCloseBtn" class="secondary-btn">قفل</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="articlesModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button type="button" class="modal-x-close" data-modal="articlesModal" title="قفل">✕</button>
+            <h3>مقالات تهمك</h3>
+            <p class="modal-sub">مقالة طبية جديدة كل يوم، عشان تثقّف نفسك صحيًا. ممكن كمان تفعّل تذكير يوصلك كل 12 ساعة.</p>
+
+            <button type="button" id="enableArticleReminderBtn" class="primary-btn">فعّل التذكير كل 12 ساعة</button>
+
+            <h4 style="margin-top:18px;">مقالة اليوم</h4>
+            <div id="dailyArticleBox">جاري التحميل...</div>
+
+            <h4 style="margin-top:18px;">كل المقالات</h4>
+            <div id="allArticlesList" class="dynamic-list"></div>
+
+            <div class="modal-actions">
+                <button type="button" id="articlesCloseBtn" class="secondary-btn">قفل</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pharmacyModal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button type="button" class="modal-x-close" data-modal="pharmacyModal" title="قفل">✕</button>
+            <h3>صيدليات التوصيل</h3>
+            <div class="bar" style="padding:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="pharmacyGov" onchange="pharmacyShowForGovernorate()" style="flex:1;min-width:200px;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px;"></select>
+                <button class="gmaps" onclick="pharmacyOpenGoogle()"> أقرب صيدلية على خرائط جوجل</button>
+            </div>
+            <div id="pharmacyStatus" style="padding:0 0 8px;color:#555;">جاري تحميل بيانات صيدليات التوصيل...</div>
+            <div id="pharmacyList"></div>
+        </div>
+    </div>
+<div id="aboutModal" class="modal-overlay hidden">
+    <div class="modal-box about-modal-box">
+        <button type="button" class="modal-x-close" data-modal="aboutModal" title="قفل">✕</button>
+
+        <div class="about-hero">
+            <svg viewBox="0 0 512 512" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="wathiqGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#014987"/>
+                        <stop offset="55%" stop-color="#1571B1"/>
+                        <stop offset="100%" stop-color="#49B0DF"/>
+                    </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="512" height="512" rx="120" fill="url(#wathiqGrad)"/>
+                <circle cx="256" cy="246" r="150" fill="#ffffff"/>
+                <rect x="226" y="176" width="60" height="140" rx="10" fill="#0B396E"/>
+                <rect x="186" y="216" width="140" height="60" rx="10" fill="#0B396E"/>
+                <g transform="translate(360,360) rotate(-35)">
+                    <rect x="-35" y="-17" width="70" height="34" rx="17" fill="#49B0DF" stroke="#0B396E" stroke-width="3"/>
+                    <rect x="0" y="-17" width="35" height="34" fill="#ffffff" stroke="#0B396E" stroke-width="3"/>
+                </g>
+            </svg>
+            <h1>واثق</h1>
+            <p>اعرف دوائك... بأمان. كل حاجة محتاج تعرفها عن أي دواء، في مكان واحد، وموثوقة.</p>
+        </div>
+
+        <section class="about-section">
+            <h2>كل اللي واثق يقدر يعمله لك</h2>
+            <div class="feature-grid">
+                <div class="feature-card"><strong> تعرف بالصورة أو بالباركود</strong>صوّر علبة الدواء أو الشريط، أو امسح الباركود/السيريال، أو اكتب اسمه — وواثق يطلعلك اسمه بالعربي والإنجليزي عشان تتأكد إنه نفس الدواء بنفس التركيز.</div>
+                <div class="feature-card"><strong> حاسبة جرعة حسب وزنك وسنك</strong>لبعض الأدوية، واثق بيحسبلك الجرعة المناسبة فعليًا بناءً على وزن وعمر المريض، مش جرعة عامة بس.</div>
+                <div class="feature-card"><strong> تعليمات الأكل والشرب</strong>بيقولك إيه اللي متاكلوش أو متشربوش وانت بتاخد الدواء ده.</div>
+                <div class="feature-card"><strong> السعر</strong>سعر الدواء في السوق لحظة التسجيل.</div>
+                <div class="feature-card"><strong> تعديل الجرعة لمرضى الكبد والكلى</strong>لو جسمك بيواجه صعوبة في التخلص من الدواء، واثق يوضحلك التعديل المطلوب.</div>
+                <div class="feature-card"><strong> الأعراض الجانبية والخطيرة</strong>الشائعة، وكمان الخطيرة اللي لو حسيت بيها لازم تروح دكتور فورًا.</div>
+                <div class="feature-card"><strong> موانع الاستعمال والتحذيرات</strong>الحالات اللي الدواء ده يبقى خطر فيها، واحتياطات لازم تاخدها.</div>
+                <div class="feature-card"><strong> تصنيف الدواء والشركة المصنعة والاسم العلمي</strong>الدواء ده من نوع إيه وبيعمل إيه، ومين الشركة المصنعة، وعدد الوحدات في العبوة.</div>
+                <div class="feature-card"><strong> الحمل والرضاعة (PLLR)</strong>بناءً على تصنيف الـFDA الرسمي (PLLR)، بيقولك هل الدواء آمن للحامل أو المرضعة أو بيأثر على القدرة الإنجابية.</div>
+                <div class="feature-card"><strong> بدائل الدواء</strong>بدائل بنفس المادة الفعالة، منها بدائل أرخص لو مش معاك فلوس كفاية أو الدواء مش متوفر.</div>
+                <div class="feature-card"><strong> فحص التفاعل بين أدوية متعددة</strong>صوّر أكتر من دواء مع بعض، وواثق يفحص تلقائيًا هل في تعارض بينهم وما ينفعش تاخدهم مع بعض.</div>
+                <div class="feature-card"><strong> ملفك الصحي الشخصي</strong>بتاخد تاريخك الطبي (أمراض، حساسيات، حمل/رضاعة) وبيتخزن على جهازك إنت بس، وواثق يقارنه بأي دواء بتدور عليه وينبهك لو في خطورة عليك تحديدًا.</div>
+                <div class="feature-card"><strong> أدويتي والتذكير</strong>ضيف أدويتك المنتظمة بمواعيدها، وواثق يفكّرك بيها.</div>
+                <div class="feature-card"><strong> صيدليات التوصيل وأقرب صيدلية</strong>صيدليات بتوصل لحد بيتك حسب محافظتك، وزرار يوديك لأقرب صيدلية ليك على خرائط جوجل.</div>
+                <div class="feature-card"><strong> مقالات طبية يومية</strong>مقالة جديدة كل يوم من مصادر موثوقة، مع تذكير كل 12 ساعة.</div>
+                <div class="feature-card"><strong> الشات الطبي الذكي</strong>اسأل عن أي عرض أو دواء بالعامية، واسأل متابع بيرد عليك من مصادر طبية موثوقة.</div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>إزاي تستخدم واثق صح وتطلع بأفضل نتيجة؟</h2>
+            <ul>
+                <li>افتح "ملفي الصحي" من القائمة ☰ واملاه مرة واحدة بالأمراض والحساسيات اللي عندك.</li>
+                <li>صوّر العلبة أو الشريط من مسافة قريبة وإضاءة كويسة، والاسم واضح وغير منعكس عليه ضوء.</li>
+                <li>امسك الكاميرا ثابتة عشان الصورة متبقاش مهزوزة.</li>
+                <li>لو الاسم مش واضح في الصورة، استخدم تاب "الاسم" ودوّر عليه يدويًا.</li>
+                <li>بتاخد أكتر من دواء مع بعض؟ صوّرهم كلهم مرة واحدة عشان واثق يفحص التفاعل بينهم تلقائيًا.</li>
+                <li>بعد ما تشوف نتيجة الدواء، اضغط "➕ ضيف لأدويتي" لو بتاخده بشكل منتظم.</li>
+                <li>اتأكد من الاسم الإنجليزي اللي بيظهر في النتيجة، ده أدق طريقة تتأكد إن ده نفس الدواء اللي في إيدك.</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2>إيه مصدر بياناتنا، وإيه ضمان إنها صح؟</h2>
+            <div class="stat-row"><span>عدد الأدوية المصرية المسجلة في قاعدتنا</span><b>+26,562</b></div>
+            <div class="trust-box">
+                كل بياناتنا مجمّعة من مصادر رسمية موثوقة بس: <strong>هيئة الدواء المصرية (EDA)</strong>،
+                <strong>قاعدة بيانات OpenFDA</strong> الأمريكية، و<strong>وزارة الصحة المصرية</strong>.
+                مفيش أي معلومة في واثق متأَلّفة أو متخمّنة.
+            </div>
+            <div class="trust-box">
+                لما واثق يتعرف على اسم الدواء بنجاح، المعلومات اللي بتشوفها عنه <strong>صحيحة 100%</strong> —
+                لأنها نفس البيانات الرسمية المسجلة لهذا الدواء بالظبط، مش معلومة متولّدة من الصورة.
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>إيه الجاي في واثق مستقبلًا؟</h2>
+            <div class="roadmap-item">
+                <div class="roadmap-dot"></div>
+                <div><h3>قراءة الروشتة بالخط اليدوي</h3>موديل بيتدرب حاليًا يقدر يقرا خط الدكتور اليدوي في الروشتة المصرية ويطلع اسم الدواء صح.</div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-dot"></div>
+                <div><h3>قراءة نتائج التحاليل الطبية</h3>موديل بيقرا نتيجة التحليل الطبي ويفهملك فيها.</div>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-dot"></div>
+                <div><h3>نشر واثق فعليًا على الإنترنت.</div>
+            </div>
+        </section>
+
+        <section class="about-section author-box">
+            <h2 style="text-align:center;">مين صنع واثق؟</h2>
+            <p style="font-family:var(--font-ui, inherit);font-size:1rem;margin-bottom:10px;">
+                تطوير وبرمجة: <strong>عبدالله محمد عبدالله </strong>
+            </p>
+            <div>
+                <a href="https://www.linkedin.com/in/abdullah-mohamed-9811a63bb/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+                <a href="https://github.com/abdullah-ml-code" target="_blank" rel="noopener">💻 GitHub</a>
+                <a href="mailto:bm255386@gmail.com">✉️ Email</a>
+                <a href="tel:01010101010">📞 اتصل</a>
+            </div>
+        </section>
+
+        <p class="disclaimer">واثق أداة مساعدة للتثقيف الدوائي، ومش بديل عن استشارة طبيب أو صيدلي.</p>
+
+        <div class="modal-actions">
+            <button type="button" id="aboutCloseBtn" class="secondary-btn">قفل</button>
+        </div>
+    </div>
+</div>
+
+    <script src="pharmacy.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

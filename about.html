@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عن واثق - Smart Pharma AI</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Reem+Kufi:wght@500;700&family=Aref+Ruqaa:wght@700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --color-deep-medical-blue:#014987;
+    --color-navy-blue:#0B396E;
+    --color-ocean-blue:#1571B1;
+    --color-sky-blue:#49B0DF;
+    --color-ice-blue:#F2F8FA;
+    --color-light-blue-gray:#ECF3F8;
+    --color-pale-cyan:#EEF8FB;
+    --text-heading:#0B396E;
+    --text-body:#1D3960;
+    --text-secondary:#66768A;
+    --text-light:#85868C;
+    --font-title:'Aref Ruqaa', serif;
+    --font-heading:'Reem Kufi', sans-serif;
+    --font-body:'Scheherazade New', serif;
+    --font-ui:'Alexandria', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:var(--font-body);
+    background:var(--color-ice-blue);
+    color:var(--text-body);
+    line-height:1.9;
+    padding-bottom:50px;
+}
+.hero{
+    background:linear-gradient(135deg, var(--color-deep-medical-blue) 0%, var(--color-ocean-blue) 55%, var(--color-sky-blue) 100%);
+    color:#fff;
+    text-align:center;
+    padding:50px 20px 40px;
+}
+.hero h1{
+    font-family:var(--font-title);
+    font-size:3rem;
+    margin-bottom:10px;
+}
+.hero p{
+    font-family:var(--font-ui);
+    font-size:1rem;
+    opacity:0.95;
+    max-width:600px;
+    margin:0 auto;
+}
+.wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:0 18px;
+}
+section{
+    background:#fff;
+    border-radius:16px;
+    padding:26px 24px;
+    margin-top:22px;
+    box-shadow:0 2px 14px rgba(11,57,110,0.08);
+}
+section h2{
+    font-family:var(--font-heading);
+    color:var(--text-heading);
+    font-size:1.4rem;
+    margin-bottom:14px;
+    border-bottom:2px solid var(--color-light-blue-gray);
+    padding-bottom:10px;
+}
+section h3{
+    font-family:var(--font-ui);
+    color:var(--color-ocean-blue);
+    font-size:1rem;
+    margin:16px 0 8px;
+}
+section p, section li{
+    font-size:1.08rem;
+    color:var(--text-body);
+}
+ul{padding-inline-start:22px;}
+li{margin-bottom:8px;}
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:12px;
+    margin-top:10px;
+}
+.feature-card{
+    background:var(--color-pale-cyan);
+    border-radius:12px;
+    padding:14px 16px;
+    font-family:var(--font-ui);
+    font-size:0.92rem;
+    color:var(--text-body);
+}
+.feature-card strong{
+    display:block;
+    color:var(--text-heading);
+    font-family:var(--font-heading);
+    margin-bottom:4px;
+    font-size:1rem;
+}
+.trust-box{
+    background:var(--color-light-blue-gray);
+    border-right:4px solid var(--color-ocean-blue);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-top:10px;
+    font-family:var(--font-ui);
+    font-size:0.95rem;
+}
+.stat-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:var(--font-ui);
+    background:var(--color-ice-blue);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-top:10px;
+}
+.stat-row b{color:var(--text-heading);font-size:1.3rem;}
+.team-row{margin-bottom:16px;}
+.team-name{
+    font-family:var(--font-ui);
+    font-size:0.95rem;
+    color:var(--text-body);
+    margin-bottom:5px;
+}
+.team-bar-track{
+    background:var(--color-light-blue-gray);
+    border-radius:8px;
+    height:14px;
+    overflow:hidden;
+}
+.team-bar-fill{
+    background:linear-gradient(90deg, var(--color-ocean-blue), var(--color-sky-blue));
+    height:100%;
+    border-radius:8px;
+}
+.roadmap-item{
+    display:flex;
+    gap:12px;
+    margin-bottom:16px;
+}
+.roadmap-dot{
+    flex-shrink:0;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--color-sky-blue);
+    margin-top:6px;
+}
+.author-box{
+    font-family:var(--font-ui);
+    text-align:center;
+}
+.author-box a{
+    display:inline-block;
+    margin:4px 8px;
+    color:var(--color-ocean-blue);
+    text-decoration:none;
+    font-size:0.92rem;
+}
+.disclaimer{
+    text-align:center;
+    color:var(--text-light);
+    font-family:var(--font-ui);
+    font-size:0.82rem;
+    margin-top:24px;
+}
+.back-link{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    font-family:var(--font-ui);
+    color:var(--color-ocean-blue);
+    font-weight:600;
+    text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+    <img src="logo.png" alt="واثق" style="width:90px;height:90px;border-radius:20px;margin-bottom:10px;">
+    <h1 style="font-size:2.2rem;">واثق</h1>
+    <p>اعرف دوائك... بأمان. كل حاجة محتاج تعرفها عن أي دواء، في مكان واحد، وموثوقة.</p>
+</div>
+
+<div class="wrap">
+
+    <section>
+        <h2>كل اللي واثق يقدر يعمله لك</h2>
+        <div class="feature-grid">
+            <div class="feature-card"><strong>📷 تعرف بالصورة أو بالباركود</strong>صوّر علبة الدواء أو الشريط، أو امسح الباركود/السيريال، أو اكتب اسمه — وواثق يطلعلك اسمه بالعربي والإنجليزي عشان تتأكد إنه نفس الدواء بنفس التركيز.</div>
+            <div class="feature-card"><strong>⚖️ حاسبة جرعة حسب وزنك وسنك</strong>لبعض الأدوية، واثق بيحسبلك الجرعة المناسبة فعليًا بناءً على وزن وعمر المريض، مش جرعة عامة بس.</div>
+            <div class="feature-card"><strong>🍽️ تعليمات الأكل والشرب</strong>بيقولك إيه اللي متاكلوش أو متشربوش وانت بتاخد الدواء ده.</div>
+            <div class="feature-card"><strong> السعر</strong>سعر الدواء في السوق لحظة التسجيل.</div>
+            <div class="feature-card"><strong> تعديل الجرعة لمرضى الكبد والكلى</strong>لو جسمك بيواجه صعوبة في التخلص من الدواء، واثق يوضحلك التعديل المطلوب.</div>
+            <div class="feature-card"><strong> الأعراض الجانبية والخطيرة</strong>الشائعة، وكمان الخطيرة اللي لو حسيت بيها لازم تروح دكتور فورًا.</div>
+            <div class="feature-card"><strong> موانع الاستعمال والتحذيرات</strong>الحالات اللي الدواء ده يبقى خطر فيها، واحتياطات لازم تاخدها.</div>
+            <div class="feature-card"><strong> تصنيف الدواء والشركة المصنعة والاسم العلمي</strong>الدواء ده من نوع إيه وبيعمل إيه، ومين الشركة المصنعة، وعدد الوحدات في العبوة.</div>
+            <div class="feature-card"><strong> الحمل والرضاعة (PLLR)</strong>بناءً على تصنيف الـFDA الرسمي (PLLR)، بيقولك هل الدواء آمن للحامل أو المرضعة أو بيأثر على القدرة الإنجابية.</div>
+            <div class="feature-card"><strong> بدائل الدواء</strong>بدائل بنفس المادة الفعالة، منها بدائل أرخص لو مش معاك فلوس كفاية أو الدواء مش متوفر.</div>
+            <div class="feature-card"><strong> فحص التفاعل بين أدوية متعددة</strong>صوّر أكتر من دواء مع بعض، وواثق يفحص تلقائيًا هل في تعارض بينهم وما ينفعش تاخدهم مع بعض.</div>
+            <div class="feature-card"><strong> ملفك الصحي الشخصي</strong>بتاخد تاريخك الطبي (أمراض، حساسيات، حمل/رضاعة) وبيتخزن على جهازك إنت بس، وواثق يقارنه بأي دواء بتدور عليه وينبهك لو في خطورة عليك تحديدًا.</div>
+            <div class="feature-card"><strong> أدويتي والتذكير</strong>ضيف أدويتك المنتظمة بمواعيدها، وواثق يفكّرك بيها.</div>
+            <div class="feature-card"><strong> صيدليات التوصيل وأقرب صيدلية</strong>صيدليات بتوصل لحد بيتك حسب محافظتك، وزرار يوديك لأقرب صيدلية ليك على خرائط جوجل.</div>
+            <div class="feature-card"><strong> مقالات طبية يومية</strong>مقالة جديدة كل يوم من مصادر موثوقة، مع تذكير كل 12 ساعة.</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>إزاي تستخدم واثق صح وتطلع بأفضل نتيجة؟</h2>
+        <ul>
+            <li>افتح "ملفي الصحي" من القائمة ☰ واملاه مرة واحدة بالأمراض والحساسيات اللي عندك — ده أهم خطوة عشان التحذيرات تبقى مخصصة لحالتك إنت.</li>
+            <li>صوّر العلبة أو الشريط من مسافة قريبة وإضاءة كويسة، والاسم واضح وغير متمسوح أو منعكس عليه ضوء.</li>
+            <li>امسك الكاميرا ثابتة عشان الصورة متبقاش مهزوزة.</li>
+            <li>لو الاسم مش واضح في الصورة، استخدم تاب "الاسم" ودوّر عليه يدويًا.</li>
+            <li>بتاخد أكتر من دواء مع بعض؟ صوّرهم كلهم مرة واحدة عشان واثق يفحص التفاعل بينهم تلقائيًا.</li>
+            <li>بعد ما تشوف نتيجة الدواء، اضغط " ضيف لأدويتي" لو بتاخده بشكل منتظم.</li>
+            <li>اتأكد من الاسم الإنجليزي اللي بيظهر في النتيجة، ده أدق طريقة تتأكد إن ده فعلاً نفس الدواء اللي في إيدك.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>إيه مصدر بياناتنا، وإيه ضمان إنها صح؟</h2>
+        <div class="stat-row"><span>عدد الأدوية المصرية المسجلة في قاعدتنا</span><b>+26,562</b></div>
+        <div class="stat-row"><span>بيانات من OpenFDA (الأعراض الجانبية وغيرها)</span><b>[العدد هنا]</b></div>
+        <div class="trust-box">
+            كل بياناتنا مجمّعة من مصادر رسمية موثوقة بس: <strong>هيئة الدواء المصرية (EDA)</strong>،
+            <strong>قاعدة بيانات OpenFDA</strong> الأمريكية، و<strong>وزارة الصحة المصرية</strong>.
+            مفيش أي معلومة في واثق متألفة أو متخمّنة.
+        </div>
+        <div class="trust-box">
+            لما واثق يتعرف على اسم الدواء بنجاح (يعني الاسم اللي ظهرلك مطابق فعلاً لاسم الدواء اللي في إيدك)،
+            المعلومات اللي بتشوفها عنه <strong>صحيحة 100%</strong> — لأنها نفس البيانات الرسمية المسجلة لهذا الدواء بالظبط،
+            مش معلومة متولّدة أو متخمّنة من الصورة.
+        </div>
+    </section>
+
+    
+
+    <section>
+        <h2>إيه الجاي في واثق مستقبلًا؟</h2>
+        <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div><h3>قراءة الروشتة بالخط اليدوي</h3>موديل بيتدرب حاليًا يقدر يقرا خط الدكتور اليدوي في الروشتة المصرية ويطلع اسم الدواء صح، من غير ما تحتاج تصور علبة الدواء نفسها.</div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div><h3>قراءة نتائج التحاليل الطبية</h3>موديل بيقرا نتيجة التحليل الطبي ويفهملك فيها.</div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div><h3>مساعد طبي ذكي شامل</h3>موديل طبي متكامل بيتدرب حاليًا على معلومات مجمّعة من دكاترة حقيقيين، هدفه إنه يقدر يرد على استفسارات ويساعد في الحالات البسيطة اللي مش محتاجة تحليل أو كشف طبي يدوي — مساعد إضافي وقت الحاجة، مش بديل عن الطبيب في أي حالة محتاجة فحص أو تحليل فعلي.</div>
+        </div>
+        <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div><h3>اختبار دقة رسمي ونشر فعلي</h3>قياس نسبة الدقة على عينة اختبار مقننة، ونشر واثق بشكل فعلي على الإنترنت.</div>
+        </div>
+    </section>
+
+    <section class="author-box">
+        <h2 style="text-align:center;">مين صنع واثق؟</h2>
+        <p style="font-family:var(--font-ui);font-size:1rem;margin-bottom:10px;">
+            تطوير وبرمجة: <strong>عبدالله محمد عبدالله</strong>
+        </p>
+        <div>
+            <a href="https://www.linkedin.com/in/abdullah-mohamed-9811a63bb/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+            <a href="https://github.com/abdullah-ml-code" target="_blank" rel="noopener">💻 GitHub</a>
+            <a href="mailto:bm255386@gmail.com">✉️ bm255386@gmail.com</a>
+            <a href="tel:01010101010">📞 01010101010</a>
+        </div>
+    </section>
+
+    <p class="disclaimer">© 2026 واثق — Smart Pharma AI. واثق أداة مساعدة للتثقيف الدوائي.</p>
+
+    <a href="#" class="back-link" onclick="window.close(); return false;">← قفل الصفحة دي وارجع لواثق</a>
+</div>
+
+</body>
+</html>
