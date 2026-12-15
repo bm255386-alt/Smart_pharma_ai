@@ -64,10 +64,7 @@ python scripts/04_chat_api.py
 ```
 
 بعد كده افتح `index.html` في المتصفح.
-
-## إخلاء مسؤولية
-
-واثق أداة مساعدة للتثقيف الدوائي، ومش بديل عن استشارة طبيب أو صيدلي. كل التحذيرات والفحوصات آلية ومبدئية.
+.
 .
 
 - [LinkedIn](https://www.linkedin.com/in/abdullah-mohamed-9811a63bb/)
